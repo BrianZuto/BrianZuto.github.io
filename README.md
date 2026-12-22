@@ -7,13 +7,17 @@ facturación electrónica, inventarios multi-bodega y plataformas SaaS multi-ten
 
 ## Stack del sitio
 
-HTML y CSS escritos a mano, sin framework ni build. Un solo archivo autocontenido:
-la foto va embebida como data URI, así que no hay assets externos que se rompan.
+HTML, CSS y JavaScript escritos a mano, sin framework ni build. Un solo archivo
+autocontenido: la foto va embebida como data URI.
 
-- Tipografía: Archivo · Source Serif 4 · JetBrains Mono (Google Fonts)
-- Tema claro y oscuro con tokens CSS, respetando `prefers-color-scheme`
-- Responsive sin media queries de más: una sola columna que gana un rail lateral en pantallas anchas
-- Accesibilidad: HTML semántico, foco visible, `prefers-reduced-motion`
+- Animación: GSAP 3.13 (ScrollTrigger, SplitText) y Lenis para el scroll suave, por CDN
+- Tipografía: Bricolage Grotesque · Geist · Geist Mono (Google Fonts)
+- Preloader tipo log de arranque, tarjetas de proyecto que se apilan, banda de texto ligada al scroll,
+  línea de trayectoria que se dibuja, contadores y botón magnético
+- Sin JavaScript o con `prefers-reduced-motion` el contenido se ve completo y estático
+- Accesibilidad: HTML semántico, foco visible, nav con la sección activa
+
+Para editar: se cambia `_tpl.html` y se regenera `index.html` reemplazando `PHOTO` por el data URI de `brian.jpg`.
 
 ## Contacto
 
