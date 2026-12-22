@@ -67,11 +67,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc); outline-offse
 #boot li{opacity:0}
 #boot li b{color:var(--acc); font-weight:500}
 #boot .boot-foot{display:flex; justify-content:space-between; align-items:flex-end; gap:24px}
-#boot .count{
-  font-family:var(--display); font-weight:700; color:var(--ink);
-  font-size:clamp(5rem,18vw,15rem); line-height:.8; letter-spacing:-.05em; font-variant-numeric:tabular-nums
-}
-#boot .bar{position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--acc); transform-origin:left; transform:scaleX(0)}
+#boot .caret{display:inline-block; width:8px; height:14px; background:var(--acc); vertical-align:-2px; margin-left:4px; animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
 /* ═══ NAV ══════════════════════════════════════ */
 .progress{position:fixed; top:0; left:0; right:0; height:2px; z-index:60; background:var(--acc); transform-origin:left; transform:scaleX(0)}
@@ -181,34 +178,21 @@ section{scroll-margin-top:70px}
 .sec-head h2 sup{font-family:var(--mono); font-weight:400; font-size:12px; letter-spacing:.06em; color:var(--acc); vertical-align:top; margin-right:10px; position:relative; top:.6em}
 .sec-head p{margin:0; font-family:var(--mono); font-size:12px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.1em; max-width:34ch}
 
-/* ═══ PROYECTOS (tarjetas que se apilan) ═══════ */
-.stackcards{display:grid; gap:18px}
-.card{
-  position:relative; background:var(--bg-2); border:1px solid var(--line); border-radius:18px;
-  padding:clamp(24px,3.4vw,48px); display:grid; gap:28px; overflow:hidden;
-  transform-origin:50% 0; will-change:transform
+/* ═══ PROYECTOS (lista + panel fijo) ═════════ */
+.proj{border-top:1px solid var(--line); padding:clamp(34px,4vw,60px) 0; display:grid; gap:26px; transition:opacity .6s var(--ease)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj-meta{display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; font-family:var(--mono); font-size:11.5px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.08em; margin-bottom:18px}
+.proj-meta b{color:var(--acc); font-weight:500}
+.proj h3{
+  font-family:var(--display); font-weight:600; margin:0 0 20px;
+  font-size:clamp(1.9rem,3.5vw,3.3rem); line-height:.98; letter-spacing:-.045em; max-width:18ch; text-wrap:balance
 }
-.card::before{
-  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
-  background:radial-gradient(600px circle at var(--mx,80%) var(--my,0%),var(--acc-dim),transparent 45%);
-  opacity:0; transition:opacity .4s
-}
-.card:hover::before{opacity:1}
-.card .shade{position:absolute; inset:0; background:#000; opacity:0; pointer-events:none; border-radius:inherit}
-.card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; font-family:var(--mono); font-size:11.5px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.08em}
-.card-num{font-family:var(--display); font-weight:700; font-size:clamp(3rem,6vw,5.6rem); line-height:.8; letter-spacing:-.05em; color:var(--ink); text-transform:none}
-.card-num small{font-size:.28em; color:var(--ink-3); letter-spacing:0; margin-left:4px; vertical-align:top}
-.card h3{
-  font-family:var(--display); font-weight:600; margin:0 0 18px;
-  font-size:clamp(1.7rem,3.3vw,3rem); line-height:1; letter-spacing:-.04em; max-width:20ch; text-wrap:balance
-}
-.card p{margin:0 0 12px; color:var(--ink-2); font-size:.98rem; max-width:62ch}
-.card p.what{color:var(--ink)}
-.aside{display:flex; flex-direction:column; gap:18px; align-self:end}
+.proj p{margin:0 0 12px; color:var(--ink-2); font-size:.98rem; max-width:60ch}
+.proj p.what{color:var(--ink)}
+.aside{display:flex; flex-direction:column; gap:18px; align-self:start}
 .label{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); display:block; margin-bottom:8px}
 .chips{display:flex; flex-wrap:wrap; gap:6px}
-.chip{font-family:var(--mono); font-size:11.5px; padding:5px 11px; border:1px solid var(--line); border-radius:99px; color:var(--ink-2); white-space:nowrap; transition:border-color .25s,color .25s}
-.card:hover .chip{border-color:#363a34; color:var(--ink)}
+.chip{font-family:var(--mono); font-size:11.5px; padding:5px 11px; border:1px solid var(--line); border-radius:99px; color:var(--ink-2); white-space:nowrap}
 .metric b{display:block; font-family:var(--display); font-weight:700; font-size:clamp(2.6rem,4vw,3.6rem); line-height:.9; letter-spacing:-.05em; color:var(--acc); font-variant-numeric:tabular-nums}
 .metric span{font-family:var(--mono); font-size:11.5px; color:var(--ink-2); display:block; margin-top:6px; max-width:24ch}
 .badge{
@@ -217,6 +201,21 @@ section{scroll-margin-top:70px}
   background:var(--acc); color:var(--acc-ink); padding:5px 11px; border-radius:99px; font-weight:500
 }
 .badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--acc-ink)}
+
+/* panel fijo: solo escritorio y con JS (clase .rail-on) */
+.prail{display:none}
+.pr-num{display:flex; align-items:flex-start; font-family:var(--display); font-weight:700; font-size:clamp(7rem,12vw,12.5rem); line-height:.84; letter-spacing:-.06em}
+.pr-win{height:.84em; overflow:hidden; display:block}
+.pr-col{display:flex; flex-direction:column; transform:translateY(calc(var(--i,0) * -.84em)); transition:transform .9s var(--ease)}
+.pr-col span{height:.84em; display:block}
+.pr-num small{font-size:.2em; color:var(--ink-3); letter-spacing:0; margin:.25em 0 0 .3em; font-weight:500}
+.pr-ticks{display:flex; gap:6px; margin:30px 0 34px}
+.pr-ticks i{flex:1; height:2px; background:var(--line); transition:background .5s}
+.pr-ticks i.on{background:var(--acc)}
+.pr-panels{position:relative}
+.pr-panel{position:absolute; inset:0 0 auto 0; display:flex; flex-direction:column; gap:18px; opacity:0; transform:translateY(18px); transition:opacity .45s, transform .7s var(--ease); pointer-events:none}
+.pr-panel.on{opacity:1; transform:none; pointer-events:auto}
+.pr-panel > .label{color:var(--ink-2); margin:0}
 
 /* ═══ TRAYECTORIA ══════════════════════════════ */
 .tl{position:relative}
@@ -259,38 +258,45 @@ section{scroll-margin-top:70px}
 .edu .yr{font-family:var(--mono); font-size:12px; color:var(--ink-3)}
 .edu .note{font-family:var(--mono); font-size:11.5px; color:var(--acc)}
 
-/* ═══ CONTACTO (sección clara) ═════════════════ */
-.contact{
-  background:var(--bone); color:var(--bg); margin-top:clamp(100px,13vw,190px);
-  border-radius:28px 28px 0 0; padding:clamp(70px,10vw,140px) 0 28px; position:relative; overflow:hidden
+/* ═══ CONTACTO ═════════════════════════════════ */
+.contact{padding-top:clamp(110px,14vw,200px); overflow:hidden}
+.contact-head{display:grid; gap:28px; margin-bottom:clamp(44px,6vw,80px); align-items:end}
+.contact .eyebrow{font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:var(--acc); margin:0 0 22px}
+.contact h2{font-family:var(--display); font-weight:700; margin:0; font-size:clamp(2.8rem,7.2vw,7rem); line-height:.9; letter-spacing:-.055em}
+.contact h2 .ln{display:block; overflow:hidden; padding-bottom:.07em}
+.contact h2 em{font-style:normal; color:var(--acc)}
+.contact-head p{margin:0; color:var(--ink-2); max-width:40ch}
+.channels{border-top:1px solid var(--line); position:relative; z-index:0}
+.ch{
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px 24px;
+  padding:clamp(20px,2.6vw,34px) 0; border-bottom:1px solid var(--line); text-decoration:none; position:relative;
+  transition:padding .6s var(--ease), color .3s
 }
-.contact .eyebrow{font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:#55574F; margin:0 0 24px}
-.big{
-  font-family:var(--display); font-weight:700; margin:0;
-  font-size:clamp(4.4rem,16vw,15.5rem); line-height:.82; letter-spacing:-.065em
+.ch::before{content:""; position:absolute; inset:0; background:var(--acc); transform:scaleX(0); transform-origin:right; transition:transform .6s var(--ease); z-index:-1}
+.ch:hover::before,.ch:focus-visible::before{transform:scaleX(1); transform-origin:left}
+.ch:hover,.ch:focus-visible{color:var(--acc-ink); padding-left:24px; padding-right:24px}
+.ch .label{margin:0; grid-column:1 / -1; transition:color .3s}
+.ch:hover .label{color:var(--acc-ink)}
+.ch strong{font-family:var(--display); font-weight:600; font-size:clamp(1.45rem,4vw,3.6rem); line-height:1.02; letter-spacing:-.045em; overflow-wrap:anywhere}
+.ch.primary strong{color:var(--acc); transition:color .3s}
+.ch.primary:hover strong{color:var(--acc-ink)}
+.ch .arr{
+  width:clamp(42px,4.2vw,62px); aspect-ratio:1; border-radius:50%; border:1px solid var(--line);
+  display:grid; place-items:center; font-size:clamp(1rem,1.5vw,1.45rem);
+  transition:transform .6s var(--ease), background .3s, color .3s, border-color .3s
 }
-.big .ln{display:block; overflow:hidden; padding-bottom:.05em}
-.contact-grid{display:grid; gap:36px; margin-top:clamp(40px,6vw,80px); align-items:end}
-.contact-grid p{margin:0; font-size:1.05rem; color:#3A3C36; max-width:46ch}
-.cta{
-  width:clamp(150px,16vw,210px); aspect-ratio:1; border-radius:50%; background:var(--bg); color:var(--bone);
-  display:grid; place-items:center; text-decoration:none; font-family:var(--display); font-weight:600;
-  font-size:clamp(1.05rem,1.4vw,1.25rem); letter-spacing:-.02em; position:relative; overflow:hidden; will-change:transform
-}
-.cta span{position:relative; z-index:1; transition:color .4s}
-.cta::before{content:""; position:absolute; inset:0; background:var(--acc); border-radius:50%; transform:scale(0); transition:transform .5s var(--ease)}
-.cta:hover::before{transform:scale(1)}
-.cta:hover span{color:var(--acc-ink)}
-.links{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
-.links a{
-  font-family:var(--mono); font-size:13px; text-decoration:none; padding:10px 16px;
-  border:1px solid #C9C7BE; border-radius:99px; transition:background .3s,color .3s,border-color .3s
-}
-.links a:hover{background:var(--bg); color:var(--bone); border-color:var(--bg)}
+.ch:hover .arr{transform:rotate(45deg); background:var(--acc-ink); color:var(--acc); border-color:var(--acc-ink)}
 footer{
-  margin-top:clamp(60px,9vw,120px); padding-top:20px; border-top:1px solid #C9C7BE;
-  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px 24px;
-  font-family:var(--mono); font-size:11.5px; color:#55574F
+  margin-top:clamp(60px,8vw,110px); padding:20px 0; border-top:1px solid var(--line);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px 28px;
+  font-family:var(--mono); font-size:11.5px; color:var(--ink-3)
+}
+footer a{text-decoration:none; color:var(--ink-2)}
+footer a:hover{color:var(--acc)}
+.wordmark{
+  font-family:var(--display); font-weight:800; font-size:28vw; line-height:.74; letter-spacing:-.035em;
+  white-space:nowrap; text-align:center; margin:clamp(10px,2vw,30px) 0 -.06em; user-select:none;
+  background:linear-gradient(180deg,#2A2E29 0%,rgba(10,11,10,0) 92%); -webkit-background-clip:text; background-clip:text; color:transparent
 }
 
 /* ═══ RESPONSIVE (siempre al final) ════════════ */
@@ -307,20 +313,22 @@ footer{
   .nav ul{display:flex}
   .clock{display:inline}
   .hero-foot{grid-template-columns:1.1fr 1fr auto; gap:48px}
-  .card{grid-template-columns:minmax(0,1fr) 280px; grid-template-rows:auto 1fr; column-gap:56px; min-height:min(76vh,640px)}
-  .card-top{grid-column:1 / -1}
-  .card.sticky{position:sticky; top:12vh}
   .srow{grid-template-columns:220px 1fr; align-items:baseline}
   .split{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr); gap:64px}
   .name{font-size:clamp(4.2rem,17.5vw,17rem)}
   .name .ln:nth-child(2){padding-left:12vw}
   .split .sec-head h2{font-size:clamp(3rem,5.6vw,6rem)}
   .split .sec-head{position:sticky; top:110px; align-self:start; flex-direction:column; align-items:flex-start}
-  .contact-grid{grid-template-columns:1fr auto}
+  .contact-head{grid-template-columns:minmax(0,1fr) auto}
+  .proj{grid-template-columns:minmax(0,1fr) 260px; column-gap:56px}
+  .rail-on .projects-wrap{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr); gap:72px}
+  .rail-on .prail{display:block; position:sticky; top:120px; align-self:start; height:calc(100vh - 160px)}
+  .rail-on .proj{grid-template-columns:1fr; opacity:.22}
+  .rail-on .proj.on{opacity:1}
+  .rail-on .proj .aside{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important; animation:none!important}
-  .card.sticky{position:relative; top:auto}
 }
 </style>
 </head>
@@ -338,9 +346,8 @@ footer{
   </ol>
   <div class="boot-foot">
     <span>Brian Zuleta Tobón<br>Armenia, CO · UTC−5</span>
-    <span class="count">000</span>
+    <span>iniciando<i class="caret"></i></span>
   </div>
-  <i class="bar"></i>
 </div>
 
 <div class="progress" aria-hidden="true"></div>
@@ -407,10 +414,15 @@ footer{
       <p data-up>Siete sistemas reales. Qué problema había y qué decisión técnica lo resolvió.</p>
     </div>
 
-    <div class="stackcards">
-      <article class="card sticky">
-        <i class="shade"></i>
-        <div class="card-top"><span class="card-num">01<small>/07</small></span><span>2026 · SaaS multi-tenant · Producto propio</span></div>
+    <div class="projects-wrap">
+    <aside class="prail" aria-hidden="true">
+      <div class="pr-num"><span class="pr-win"><span class="pr-col"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></span></span><small>/07</small></div>
+      <div class="pr-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pr-panels"></div>
+    </aside>
+    <div class="projects">
+      <article class="proj">
+        <div class="proj-meta"><b>01</b><span>2026 · SaaS multi-tenant · Producto propio</span></div>
         <div>
           <h3>Plataforma SaaS de administración de propiedad horizontal</h3>
           <p>El software del mercado asume que el cliente es un conjunto residencial suelto. El comprador
@@ -430,9 +442,8 @@ footer{
         </div>
       </article>
 
-      <article class="card sticky">
-        <i class="shade"></i>
-        <div class="card-top"><span class="card-num">02<small>/07</small></span><span>2026 · Facturación multi-tenant · Producto propio</span></div>
+      <article class="proj">
+        <div class="proj-meta"><b>02</b><span>2026 · Facturación multi-tenant · Producto propio</span></div>
         <div>
           <h3>Sistema de facturación electrónica multi-empresa</h3>
           <p>Un grupo con varias empresas, sucursales y franquicias facturaba por separado, sin
@@ -450,9 +461,8 @@ footer{
         </div>
       </article>
 
-      <article class="card sticky">
-        <i class="shade"></i>
-        <div class="card-top"><span class="card-num">03<small>/07</small></span><span>2026 · SaaS vertical · Producto propio</span></div>
+      <article class="proj">
+        <div class="proj-meta"><b>03</b><span>2026 · SaaS vertical · Producto propio</span></div>
         <div>
           <h3>SaaS de gestión para talleres mecánicos</h3>
           <p>Los ERP genéricos obligan al taller a traducir su operación a "productos" y "empleados".
@@ -469,9 +479,8 @@ footer{
         </div>
       </article>
 
-      <article class="card sticky">
-        <i class="shade"></i>
-        <div class="card-top"><span class="card-num">04<small>/07</small></span><span>2026 · ERP interno · Sector construcción</span></div>
+      <article class="proj">
+        <div class="proj-meta"><b>04</b><span>2026 · ERP interno · Sector construcción</span></div>
         <div>
           <h3>Sistema de inventario, ventas y préstamos multi-bodega</h3>
           <p>Una empresa con ocho bodegas llevaba el inventario por fuera del sistema, sin trazabilidad
@@ -490,9 +499,8 @@ footer{
         </div>
       </article>
 
-      <article class="card sticky">
-        <i class="shade"></i>
-        <div class="card-top"><span class="card-num">05<small>/07</small></span><span>2026 · Herramienta interna · Grupo CEPE S.A.S.</span></div>
+      <article class="proj">
+        <div class="proj-meta"><b>05</b><span>2026 · Herramienta interna · Grupo CEPE S.A.S.</span></div>
         <div>
           <h3>Panel de administración consolidado</h3>
           <p>Con varios sistemas independientes en producción, cada uno con su propia base de datos,
@@ -509,9 +517,8 @@ footer{
         </div>
       </article>
 
-      <article class="card sticky">
-        <i class="shade"></i>
-        <div class="card-top"><span class="card-num">06<small>/07</small></span><span>2026 · CRM · Cliente privado</span></div>
+      <article class="proj">
+        <div class="proj-meta"><b>06</b><span>2026 · CRM · Cliente privado</span></div>
         <div>
           <h3>CRM comercial</h3>
           <p>Gestión de clientes, seguimiento comercial y reportes para un equipo de ventas.</p>
@@ -528,9 +535,8 @@ footer{
         </div>
       </article>
 
-      <article class="card sticky">
-        <i class="shade"></i>
-        <div class="card-top"><span class="card-num">07<small>/07</small></span><span>2026 · Portal público · Entidad regional</span></div>
+      <article class="proj">
+        <div class="proj-meta"><b>07</b><span>2026 · Portal público · Entidad regional</span></div>
         <div>
           <h3>Portal institucional accesible</h3>
           <p>Primera entrega del portal de una entidad pública: una base sobre la que se construyen
@@ -545,6 +551,7 @@ footer{
           </div>
         </div>
       </article>
+    </div>
     </div>
   </section>
 
@@ -657,29 +664,31 @@ footer{
 
   <section id="contacto" class="contact">
     <div class="wrap">
-      <p class="eyebrow">(05) Contacto</p>
-      <h2 class="big" aria-label="¿Hablamos?">
-        <span class="ln" aria-hidden="true"><span class="w">¿Habla</span></span>
-        <span class="ln" aria-hidden="true"><span class="w">mos?</span></span>
-      </h2>
-      <div class="contact-grid">
+      <div class="contact-head">
         <div>
-          <p>Disponible para roles fullstack o backend, remotos o híbridos. Si quieres el detalle
-             técnico de cualquiera de estos proyectos, escríbeme y lo repasamos.</p>
-          <div class="links">
-            <a href="https://www.linkedin.com/in/brianzuletadev">LinkedIn ↗</a>
-            <a href="https://github.com/BrianZuto">GitHub ↗</a>
-            <a href="tel:+573004301499">+57 300 430 1499</a>
-          </div>
+          <p class="eyebrow">(05) Contacto</p>
+          <h2 aria-label="¿Tienes un sistema que construir?">
+            <span class="ln" aria-hidden="true"><span class="w">¿Tienes un sistema</span></span>
+            <span class="ln" aria-hidden="true"><span class="w">que <em>construir?</em></span></span>
+          </h2>
         </div>
-        <a class="cta magnetic" href="mailto:Kaosakrier112@gmail.com"><span>Escribirme →</span></a>
+        <p data-up>Disponible para roles fullstack o backend, remotos o híbridos. Si quieres el detalle
+           técnico de cualquiera de estos proyectos, escríbeme y lo repasamos.</p>
       </div>
+      <nav class="channels" aria-label="Canales de contacto">
+        <a class="ch primary" href="mailto:Kaosakrier112@gmail.com"><span class="label">Correo</span><strong>Kaosakrier112@gmail.com</strong><span class="arr" aria-hidden="true">↗</span></a>
+        <a class="ch" href="https://www.linkedin.com/in/brianzuletadev"><span class="label">LinkedIn</span><strong>in/brianzuletadev</strong><span class="arr" aria-hidden="true">↗</span></a>
+        <a class="ch" href="https://github.com/BrianZuto"><span class="label">GitHub</span><strong>BrianZuto</strong><span class="arr" aria-hidden="true">↗</span></a>
+        <a class="ch" href="tel:+573004301499"><span class="label">Teléfono</span><strong>+57 300 430 1499</strong><span class="arr" aria-hidden="true">↗</span></a>
+      </nav>
       <footer>
         <span>Brian Zuleta Tobón — Armenia, Quindío, Colombia</span>
         <span>Español nativo · Inglés B1/B2</span>
         <span id="clock2">UTC−5</span>
+        <a href="#top">Volver arriba ↑</a>
       </footer>
     </div>
+    <div class="wordmark" aria-hidden="true">Zuleta</div>
   </section>
 </main>
 
@@ -716,7 +725,6 @@ window.addEventListener('DOMContentLoaded', function () {
   if (!root.classList.contains('motion') || !window.gsap || !window.ScrollTrigger) { root.classList.remove('motion'); return; }
 
   gsap.registerPlugin(ScrollTrigger, SplitText);
-  var fine = matchMedia('(pointer:fine)').matches;
 
   /* ── scroll suave ── */
   var lenis = window.Lenis ? new Lenis({lerp:.1, wheelMultiplier:1}) : null;
@@ -743,12 +751,9 @@ window.addEventListener('DOMContentLoaded', function () {
   gsap.set('.nav', {y:-30, opacity:0});
 
   /* ── preloader: líneas del log + contador ── */
-  var counter = {v:0}, countEl = document.querySelector('#boot .count');
   var boot = gsap.timeline({onComplete:function(){ document.getElementById('boot').remove(); root.classList.remove('motion'); if (lenis) lenis.start(); ScrollTrigger.refresh(); }});
-  boot.to('#boot li', {opacity:1, duration:.01, stagger:.22})
-      .to(counter, {v:100, duration:1.25, ease:'power2.inOut', onUpdate:function(){ countEl.textContent = String(Math.round(counter.v)).padStart(3,'0'); }}, 0)
-      .to('#boot .bar', {scaleX:1, duration:1.25, ease:'power2.inOut'}, 0)
-      .to('#boot', {clipPath:'inset(0 0 100% 0)', duration:.9, ease:'power4.inOut'}, '+=.15')
+  boot.to('#boot li', {opacity:1, duration:.01, stagger:.2})
+      .to('#boot', {clipPath:'inset(0 0 100% 0)', duration:.9, ease:'power4.inOut'}, '+=.35')
       .to(heroWords, {yPercent:0, duration:1.1, ease:'power4.out', stagger:.1}, '-=.45')
       .to('.face', {clipPath:'inset(0% 0 0 0)', duration:1.1, ease:'power4.inOut'}, '<.15')
       .to('.face img', {scale:1, duration:1.4, ease:'power3.out'}, '<')
@@ -786,33 +791,38 @@ window.addEventListener('DOMContentLoaded', function () {
   });
 
   /* ── contacto ── */
-  gsap.from('.big .w', {yPercent:110, duration:1.1, ease:'power4.out', stagger:.12, scrollTrigger:{trigger:'.big', start:'top 80%'}});
+  gsap.from('.contact h2 .w', {yPercent:110, duration:1.1, ease:'power4.out', stagger:.12, scrollTrigger:{trigger:'.contact h2', start:'top 82%'}});
+  gsap.from('.ch', {y:30, opacity:0, duration:.8, ease:'power3.out', stagger:.08, scrollTrigger:{trigger:'.channels', start:'top 85%'}});
+  gsap.from('.wordmark', {yPercent:45, ease:'none', scrollTrigger:{trigger:'.wordmark', start:'top bottom', end:'bottom bottom', scrub:true}});
 
   /* ── línea de la trayectoria que se dibuja ── */
   gsap.to('.tl-line i', {scaleY:1, ease:'none', scrollTrigger:{trigger:'.tl', start:'top 70%', end:'bottom 60%', scrub:true}});
 
   var mm = gsap.matchMedia();
   mm.add('(min-width:900px)', function(){
-    /* tarjetas apiladas: la de atrás se encoge y oscurece cuando llega la siguiente */
-    var cards = gsap.utils.toArray('.card');
-    cards.forEach(function(card, i){
-      var next = cards[i + 1]; if (!next) return;
-      var tl = gsap.timeline({scrollTrigger:{trigger:next, start:'top bottom', end:'top 12%', scrub:true}});
-      tl.to(card, {scale:.92, ease:'none'}, 0).to(card.querySelector('.shade'), {opacity:.55, ease:'none'}, 0);
+    /* panel fijo: número que rueda, marcas de avance y detalles del proyecto activo */
+    root.classList.add('rail-on');
+    var arts = gsap.utils.toArray('.proj'), panels = document.querySelector('.pr-panels'),
+        col = document.querySelector('.pr-col'), ticks = [].slice.call(document.querySelectorAll('.pr-ticks i'));
+    panels.innerHTML = '';
+    arts.forEach(function(a){
+      var d = document.createElement('div'); d.className = 'pr-panel';
+      d.innerHTML = '<span class="label">' + a.querySelector('.proj-meta span').textContent + '</span>' + a.querySelector('.aside').innerHTML;
+      panels.appendChild(d);
     });
+    function setActive(i){
+      arts.forEach(function(a, j){ a.classList.toggle('on', j === i); });
+      [].forEach.call(panels.children, function(p, j){ p.classList.toggle('on', j === i); });
+      ticks.forEach(function(t, j){ t.classList.toggle('on', j <= i); });
+      col.style.setProperty('--i', i);
+    }
+    setActive(0);
+    arts.forEach(function(a, i){
+      ScrollTrigger.create({trigger:a, start:'top 55%', end:'bottom 55%', onToggle:function(st){ if (st.isActive) setActive(i); }});
+    });
+    return function(){ root.classList.remove('rail-on'); arts.forEach(function(a){ a.classList.remove('on'); }); };
   });
 
-  /* ── interacciones con mouse ── */
-  if (fine) {
-    document.querySelectorAll('.card').forEach(function(c){
-      c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-    });
-    document.querySelectorAll('.magnetic').forEach(function(m){
-      var xTo = gsap.quickTo(m, 'x', {duration:.6, ease:'power3'}), yTo = gsap.quickTo(m, 'y', {duration:.6, ease:'power3'});
-      m.addEventListener('pointermove', function(e){ var r = m.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .35); yTo((e.clientY - r.top - r.height / 2) * .35); });
-      m.addEventListener('pointerleave', function(){ xTo(0); yTo(0); });
-    });
-  }
 });
 </script>
 </body>
